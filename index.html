@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dom Cardoni Carnes e Cortes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Fraunces:ital,opsz,wght@1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --charcoal:#1b1612;
+    --charcoal-2:#241d18;
+    --bone:#efe7d8;
+    --bone-dim:#cfc4ad;
+    --wine:#6e1f24;
+    --wine-light:#8c2b30;
+    --ember:#b35a2e;
+    --gold:#c9a45c;
+    --line:rgba(239,231,216,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--charcoal);
+    color:var(--bone);
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+  }
+  .serif{font-family:'Fraunces',serif;}
+  a{color:inherit; text-decoration:none;}
+
+  /* ---------- texture ---------- */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(110,31,36,0.18), transparent 45%),
+      radial-gradient(circle at 85% 75%, rgba(201,164,92,0.10), transparent 50%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  /* ---------- nav ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 6%;
+    z-index:100;
+    background:linear-gradient(to bottom, rgba(27,22,18,0.92), transparent);
+  }
+  .logo{
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:1.25rem;
+    letter-spacing:0.5px;
+  }
+  .logo span{color:var(--gold);}
+  nav ul{display:flex; gap:34px; list-style:none;}
+  nav a{
+    font-size:0.82rem;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--bone-dim);
+    transition:color .25s;
+  }
+  nav a:hover{color:var(--gold);}
+  .nav-cta{
+    display:inline-block;
+    background:var(--wine);
+    color:var(--bone);
+    padding:10px 22px;
+    border-radius:2px;
+    font-size:0.82rem;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    border:1px solid var(--wine-light);
+    transition:background .25s;
+  }
+  .nav-cta:hover{background:var(--wine-light);}
+  .menu-toggle{display:none; background:none; border:none; color:var(--bone); font-size:1.6rem; cursor:pointer;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center;
+    padding:140px 6% 80px;
+    z-index:1;
+  }
+  .eyebrow{
+    color:var(--gold);
+    font-size:0.82rem;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    margin-bottom:24px;
+    opacity:0;
+    animation:fadeUp .9s ease forwards;
+    animation-delay:.1s;
+  }
+  .hero h1{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:clamp(2.6rem, 7vw, 6rem);
+    line-height:1.02;
+    max-width:980px;
+    opacity:0;
+    animation:fadeUp 1s ease forwards;
+    animation-delay:.25s;
+  }
+  .hero h1 em{
+    font-style:italic;
+    font-weight:500;
+    color:var(--ember);
+  }
+  .hero p.lead{
+    margin-top:28px;
+    max-width:560px;
+    color:var(--bone-dim);
+    font-size:1.08rem;
+    line-height:1.65;
+    opacity:0;
+    animation:fadeUp 1s ease forwards;
+    animation-delay:.4s;
+  }
+  .hero-ctas{
+    margin-top:42px;
+    display:flex; gap:18px; flex-wrap:wrap; justify-content:center;
+    opacity:0;
+    animation:fadeUp 1s ease forwards;
+    animation-delay:.55s;
+  }
+  .btn-primary{
+    background:var(--gold);
+    color:var(--charcoal);
+    padding:16px 34px;
+    font-weight:600;
+    font-size:0.92rem;
+    letter-spacing:0.5px;
+    border-radius:2px;
+    transition:transform .25s, box-shadow .25s;
+  }
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 10px 30px rgba(201,164,92,0.25);}
+  .btn-ghost{
+    border:1px solid var(--line);
+    color:var(--bone);
+    padding:16px 30px;
+    font-size:0.92rem;
+    letter-spacing:0.5px;
+    border-radius:2px;
+    transition:border-color .25s, background .25s;
+  }
+  .btn-ghost:hover{border-color:var(--gold); background:rgba(201,164,92,0.06);}
+
+  @keyframes fadeUp{
+    from{opacity:0; transform:translateY(18px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  /* signature cut diagram, line art */
+  .cut-map{
+    position:absolute;
+    right:2%;
+    top:50%;
+    transform:translateY(-50%);
+    width:min(34vw, 430px);
+    opacity:0.55;
+    z-index:0;
+    pointer-events:none;
+  }
+  .cut-map svg{width:100%; height:auto; display:block;}
+  .cut-map path{
+    fill:none;
+    stroke:var(--gold);
+    stroke-width:1;
+    opacity:0.5;
+  }
+  .cut-map .seg{
+    fill:rgba(201,164,92,0.05);
+    stroke:rgba(201,164,92,0.45);
+    stroke-width:1;
+  }
+  .cut-map text{
+    fill:var(--bone-dim);
+    font-family:'Inter',sans-serif;
+    font-size:9px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+  }
+
+  /* ---------- marquee strip ---------- */
+  .strip{
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    background:var(--charcoal-2);
+    overflow:hidden;
+    position:relative;
+    z-index:1;
+  }
+  .strip-track{
+    display:flex;
+    width:max-content;
+    animation:scroll 28s linear infinite;
+  }
+  .strip-track span{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:1.05rem;
+    color:var(--bone-dim);
+    padding:18px 40px;
+    white-space:nowrap;
+    border-right:1px solid var(--line);
+  }
+  .strip-track span strong{color:var(--gold); font-style:normal;}
+  @keyframes scroll{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+
+  /* ---------- section shell ---------- */
+  section{
+    position:relative;
+    z-index:1;
+    padding:120px 6%;
+  }
+  .section-head{
+    max-width:680px;
+    margin-bottom:64px;
+  }
+  .section-head .eyebrow{margin-bottom:18px; animation:none; opacity:1;}
+  .section-head h2{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:clamp(2rem, 4vw, 3rem);
+    line-height:1.1;
+  }
+  .section-head p{
+    margin-top:18px;
+    color:var(--bone-dim);
+    font-size:1.05rem;
+    line-height:1.65;
+  }
+
+  /* ---------- categorias ---------- */
+  .cat-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .cat-card{
+    background:var(--charcoal);
+    padding:46px 34px;
+    transition:background .3s;
+    position:relative;
+  }
+  .cat-card:hover{background:var(--charcoal-2);}
+  .cat-num{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    color:var(--ember);
+    font-size:0.95rem;
+    margin-bottom:22px;
+    display:block;
+  }
+  .cat-card h3{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:1.55rem;
+    margin-bottom:14px;
+  }
+  .cat-card p{
+    color:var(--bone-dim);
+    font-size:0.95rem;
+    line-height:1.6;
+  }
+
+  /* ---------- sobre / split ---------- */
+  .split{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:80px;
+    align-items:center;
+  }
+  .split-visual{
+    position:relative;
+    aspect-ratio:4/5;
+    background:
+      linear-gradient(160deg, var(--wine) 0%, var(--charcoal-2) 70%);
+    border:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+  }
+  .split-visual::after{
+    content:"";
+    position:absolute; inset:0;
+    background-image: repeating-linear-gradient(45deg, rgba(0,0,0,0.12) 0 2px, transparent 2px 14px);
+  }
+  .split-visual .quote{
+    position:relative;
+    z-index:1;
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:1.5rem;
+    line-height:1.5;
+    padding:50px;
+    color:var(--bone);
+  }
+  .split-text .eyebrow{margin-bottom:18px;}
+  .split-text h2{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:clamp(2rem,3.6vw,2.8rem);
+    line-height:1.15;
+    margin-bottom:22px;
+  }
+  .split-text p{
+    color:var(--bone-dim);
+    line-height:1.7;
+    font-size:1.02rem;
+    margin-bottom:16px;
+  }
+  .stat-row{
+    display:flex;
+    gap:48px;
+    margin-top:38px;
+    border-top:1px solid var(--line);
+    padding-top:30px;
+  }
+  .stat-row div strong{
+    display:block;
+    font-family:'Fraunces',serif;
+    font-size:2.2rem;
+    color:var(--gold);
+  }
+  .stat-row div span{
+    font-size:0.82rem;
+    color:var(--bone-dim);
+    letter-spacing:0.5px;
+  }
+
+  /* ---------- avaliações ---------- */
+  .reviews{background:var(--charcoal-2);}
+  .review-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:26px;
+  }
+  .review-card{
+    background:var(--charcoal);
+    border:1px solid var(--line);
+    padding:36px 30px;
+  }
+  .stars{color:var(--gold); font-size:0.95rem; margin-bottom:18px; letter-spacing:2px;}
+  .review-card p{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:1.08rem;
+    line-height:1.6;
+    color:var(--bone);
+  }
+  .review-card footer{
+    margin-top:22px;
+    font-size:0.82rem;
+    color:var(--bone-dim);
+    letter-spacing:0.5px;
+  }
+
+  /* ---------- localização / cta ---------- */
+  .visit{
+    display:grid;
+    grid-template-columns:1.1fr 1fr;
+    gap:0;
+    border:1px solid var(--line);
+  }
+  .visit-info{
+    padding:64px;
+    background:var(--charcoal-2);
+  }
+  .visit-info .eyebrow{margin-bottom:20px;}
+  .visit-info h2{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:clamp(1.9rem,3vw,2.5rem);
+    margin-bottom:30px;
+  }
+  .info-line{
+    display:flex;
+    gap:18px;
+    padding:18px 0;
+    border-top:1px solid var(--line);
+  }
+  .info-line:first-of-type{border-top:none;}
+  .info-line .label{
+    width:110px;
+    flex-shrink:0;
+    color:var(--gold);
+    font-size:0.8rem;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    padding-top:2px;
+  }
+  .info-line .value{
+    color:var(--bone);
+    font-size:1rem;
+    line-height:1.55;
+  }
+  .info-line .value small{display:block; color:var(--bone-dim); margin-top:4px;}
+  .visit-cta{
+    padding:64px;
+    background:var(--wine);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .visit-cta::before{
+    content:"";
+    position:absolute; right:-60px; bottom:-60px;
+    width:260px; height:260px;
+    border:1px solid rgba(239,231,216,0.18);
+    border-radius:50%;
+  }
+  .visit-cta h3{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:1.9rem;
+    margin-bottom:18px;
+    position:relative; z-index:1;
+  }
+  .visit-cta p{
+    color:rgba(239,231,216,0.8);
+    margin-bottom:34px;
+    line-height:1.6;
+    position:relative; z-index:1;
+  }
+  .visit-cta .btn-primary{align-self:flex-start; position:relative; z-index:1;}
+  .social-row{
+    margin-top:30px;
+    display:flex;
+    gap:16px;
+    position:relative; z-index:1;
+  }
+  .social-row a{
+    border:1px solid rgba(239,231,216,0.3);
+    padding:9px 20px;
+    font-size:0.8rem;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    color:var(--bone);
+    transition:background .25s;
+  }
+  .social-row a:hover{background:rgba(239,231,216,0.12);}
+
+  /* ---------- footer ---------- */
+  footer.site-footer{
+    border-top:1px solid var(--line);
+    padding:50px 6%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:20px;
+  }
+  footer.site-footer .logo{font-size:1.05rem;}
+  footer.site-footer p{color:var(--bone-dim); font-size:0.85rem;}
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity .8s ease, transform .8s ease;
+  }
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 900px){
+    nav ul{display:none;}
+    .menu-toggle{display:block;}
+    .cut-map{display:none;}
+    .cat-grid{grid-template-columns:1fr;}
+    .split{grid-template-columns:1fr; gap:40px;}
+    .review-grid{grid-template-columns:1fr;}
+    .visit{grid-template-columns:1fr;}
+    .visit-info, .visit-cta{padding:42px 30px;}
+    section{padding:80px 6%;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">DOM CARDONI <span>·</span> Carnes e Cortes</div>
+  <nav>
+    <ul>
+      <li><a href="#sobre">A Casa</a></li>
+      <li><a href="#cortes">Cortes</a></li>
+      <li><a href="#avaliacoes">Avaliações</a></li>
+      <li><a href="#visite">Visite</a></li>
+    </ul>
+  </nav>
+  <a href="https://www.google.com/maps/place/don+cardoni+cascavel/data=!4m2!3m1!1s0x94f3d58800343f49:0x62915fd52391c23f" target="_blank" class="nav-cta">Como chegar</a>
+</header>
+
+<section class="hero">
+  <div class="cut-map">
+    <svg viewBox="0 0 320 420">
+      <path class="seg" d="M70,40 Q140,10 220,50 Q260,70 250,120 Q280,150 260,200 Q270,260 220,290 Q230,340 170,360 Q120,380 90,330 Q50,320 55,270 Q20,240 35,190 Q15,150 45,110 Q40,65 70,40 Z"/>
+      <line x1="160" y1="20" x2="160" y2="380" stroke="rgba(201,164,92,0.25)" stroke-width="0.6" stroke-dasharray="2 4"/>
+      <line x1="50" y1="120" x2="270" y2="120" stroke="rgba(201,164,92,0.25)" stroke-width="0.6" stroke-dasharray="2 4"/>
+      <line x1="40" y1="220" x2="270" y2="220" stroke="rgba(201,164,92,0.25)" stroke-width="0.6" stroke-dasharray="2 4"/>
+      <text x="178" y="48">Acém</text>
+      <text x="178" y="118">Costela</text>
+      <text x="178" y="190">Picanha</text>
+      <text x="178" y="260">Maminha</text>
+      <text x="178" y="330">Lagarto</text>
+    </svg>
+  </div>
+
+  <p class="eyebrow">Açougue · Centro de Cascavel desde sempre</p>
+  <h1 class="serif">Carne é <em>paixão</em>.<br>Paixão é coisa séria.</h1>
+  <p class="lead">Cortes nobres, procedência garantida e o atendimento que só quem ama o que faz consegue entregar. Conheça o açougue mais bem avaliado do Centro.</p>
+  <div class="hero-ctas">
+    <a href="#visite" class="btn-primary">Ver endereço e horários</a>
+    <a href="#cortes" class="btn-ghost">Nossos cortes</a>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="strip-track">
+    <span><strong>4,9 ★</strong> no Google · 89 avaliações</span>
+    <span>Procedência garantida</span>
+    <span>Cortes selecionados todos os dias</span>
+    <span><strong>4,9 ★</strong> no Google · 89 avaliações</span>
+    <span>Procedência garantida</span>
+    <span>Cortes selecionados todos os dias</span>
+    <span><strong>4,9 ★</strong> no Google · 89 avaliações</span>
+    <span>Procedência garantida</span>
+    <span>Cortes selecionados todos os dias</span>
+  </div>
+</div>
+
+<section id="sobre">
+  <div class="split">
+    <div class="split-text reveal">
+      <p class="eyebrow">A casa</p>
+      <h2 class="serif">Um açougue apaixonado em servir bem</h2>
+      <p>Buscamos trazer uma grande variedade de carnes, todas de altíssima qualidade e procedência, pensando em quem mais importa: você.</p>
+      <p>Cada corte que sai do nosso balcão passa por uma seleção criteriosa — porque pra nós, carne não é só produto. É tradição, encontro e respeito pelo trabalho de quem faz tudo isso valer a pena.</p>
+      <div class="stat-row">
+        <div><strong>4,9</strong><span>nota no Google</span></div>
+        <div><strong>89</strong><span>avaliações</span></div>
+        <div><strong>+10</strong><span>anos de Centro</span></div>
+      </div>
+    </div>
+    <div class="split-visual reveal">
+      <div class="quote">"Ambiente nota 10, agradeço aos colaboradores pela simpatia em ajudar."<br><br>— cliente Google</div>
+    </div>
+  </div>
+</section>
+
+<section id="cortes">
+  <div class="section-head reveal">
+    <p class="eyebrow">O que você encontra aqui</p>
+    <h2 class="serif">Nossos cortes</h2>
+    <p>Da picanha ao lagarto, cada categoria selecionada com o mesmo cuidado — qualidade que se vê antes de provar.</p>
+  </div>
+  <div class="cat-grid reveal">
+    <div class="cat-card">
+      <span class="cat-num serif">01</span>
+      <h3 class="serif">Cortes Nobres</h3>
+      <p>Picanha, ancho, filé mignon e tudo que pede uma boa brasa de fim de semana.</p>
+    </div>
+    <div class="cat-card">
+      <span class="cat-num serif">02</span>
+      <h3 class="serif">Carnes para o dia a dia</h3>
+      <p>Acém, paleta, músculo e cortes versáteis pra cozinha de todos os dias.</p>
+    </div>
+    <div class="cat-card">
+      <span class="cat-num serif">03</span>
+      <h3 class="serif">Churrasco completo</h3>
+      <p>Costela, maminha, linguiça e tudo que monta um churrasco sem falha.</p>
+    </div>
+    <div class="cat-card">
+      <span class="cat-num serif">04</span>
+      <h3 class="serif">Aves & Suínos</h3>
+      <p>Seleção de frango e porco com a mesma procedência garantida dos bovinos.</p>
+    </div>
+    <div class="cat-card">
+      <span class="cat-num serif">05</span>
+      <h3 class="serif">Temperos & Acessórios</h3>
+      <p>Tudo pra finalizar: sais, temperos e acessórios de churrasco selecionados.</p>
+    </div>
+    <div class="cat-card">
+      <span class="cat-num serif">06</span>
+      <h3 class="serif">Encomendas especiais</h3>
+      <p>Peça seu corte sob medida pra ocasiões especiais, no tamanho que você precisar.</p>
+    </div>
+  </div>
+</section>
+
+<section id="avaliacoes" class="reviews">
+  <div class="section-head reveal">
+    <p class="eyebrow">Quem já visitou</p>
+    <h2 class="serif">Avaliações no Google</h2>
+  </div>
+  <div class="review-grid reveal">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p>"Ambiente nota 10, agradeço aos colaboradores pela simpatia em ajudar."</p>
+      <footer>Avaliação no Google</footer>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p>"Se busca carne e acessórios de qualidade, vale a pena dar uma conferida."</p>
+      <footer>Avaliação no Google</footer>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★☆</div>
+      <p>"O preço é mais salgado, mas a qualidade e procedência são incontestáveis."</p>
+      <footer>Avaliação no Google</footer>
+    </div>
+  </div>
+</section>
+
+<section id="visite">
+  <div class="visit reveal">
+    <div class="visit-info">
+      <p class="eyebrow">Visite a loja</p>
+      <h2 class="serif">Dom Cardoni Carnes e Cortes</h2>
+      <div class="info-line">
+        <div class="label">Endereço</div>
+        <div class="value">R. Rio Grande do Sul, 1746 - Centro<small>Cascavel - PR, 85801-011</small></div>
+      </div>
+      <div class="info-line">
+        <div class="label">Telefone</div>
+        <div class="value">(45) 98805-1353</div>
+      </div>
+      <div class="info-line">
+        <div class="label">Horário</div>
+        <div class="value">Abre às 08:30<small>Horário de pico: 12h às 20h</small></div>
+      </div>
+      <div class="info-line">
+        <div class="label">Avaliação</div>
+        <div class="value">4,9 ★ <small>89 avaliações no Google</small></div>
+      </div>
+    </div>
+    <div class="visit-cta">
+      <h3 class="serif">Pronto pra sentir a diferença?</h3>
+      <p>Venha conhecer o balcão, escolher seu corte e levar pra casa a qualidade que o Centro de Cascavel já conhece.</p>
+      <a href="https://www.google.com/maps/place/don+cardoni+cascavel/data=!4m2!3m1!1s0x94f3d58800343f49:0x62915fd52391c23f" target="_blank" class="btn-primary">Ver no Google Maps</a>
+      <div class="social-row">
+        <a href="https://www.facebook.com/domcardoni" target="_blank">Facebook</a>
+        <a href="https://instagram.com/domcardoni/" target="_blank">Instagram</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="logo">DOM CARDONI <span>·</span> Carnes e Cortes</div>
+  <p>© 2026 Dom Cardoni Carnes e Cortes — R. Rio Grande do Sul, 1746, Centro, Cascavel - PR</p>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); }
+    });
+  }, {threshold:0.15});
+  reveals.forEach(r=>obs.observe(r));
+</script>
+
+</body>
+</html>
