@@ -44,7 +44,7 @@
   header{
     position:fixed; top:0; left:0; right:0;
     display:flex; align-items:center; justify-content:space-between;
-    padding:22px 6%;
+    padding:22px 6% 22px 4%;
     z-index:100;
     background:linear-gradient(to bottom, rgba(27,22,18,0.92), transparent);
   }
@@ -55,12 +55,16 @@
     letter-spacing:0.5px;
   }
   .logo span{color:var(--gold);}
+  .logo{flex-shrink:0;}
+  .nav-wrap{display:flex; align-items:center; gap:44px; flex-shrink:0;}
   nav ul{display:flex; gap:34px; list-style:none;}
+  nav ul li{flex-shrink:0;}
   nav a{
     font-size:0.82rem;
     letter-spacing:1.5px;
     text-transform:uppercase;
     color:var(--bone-dim);
+    white-space:nowrap;
     transition:color .25s;
   }
   nav a:hover{color:var(--gold);}
@@ -73,6 +77,8 @@
     font-size:0.82rem;
     letter-spacing:1px;
     text-transform:uppercase;
+    white-space:nowrap;
+    flex-shrink:0;
     border:1px solid var(--wine-light);
     transition:background .25s;
   }
@@ -496,15 +502,17 @@
 
 <header>
   <div class="logo">DOM CARDONI <span>·</span> Carnes e Cortes</div>
-  <nav>
-    <ul>
-      <li><a href="#sobre">A Casa</a></li>
-      <li><a href="#cortes">Cortes</a></li>
-      <li><a href="#avaliacoes">Avaliações</a></li>
-      <li><a href="#visite">Visite</a></li>
-    </ul>
-  </nav>
-  <a href="https://www.google.com/maps/place/don+cardoni+cascavel/data=!4m2!3m1!1s0x94f3d58800343f49:0x62915fd52391c23f" target="_blank" class="nav-cta">Como chegar</a>
+  <div class="nav-wrap">
+    <nav>
+      <ul>
+        <li><a href="#sobre">Casa</a></li>
+        <li><a href="#cortes">Cortes</a></li>
+        <li><a href="#avaliacoes">Avaliações</a></li>
+        <li><a href="#visite">Visite</a></li>
+      </ul>
+    </nav>
+    <a href="https://www.google.com/maps/place/don+cardoni+cascavel/data=!4m2!3m1!1s0x94f3d58800343f49:0x62915fd52391c23f" target="_blank" class="nav-cta">Como chegar</a>
+  </div>
 </header>
 
 <section class="hero">
@@ -518,7 +526,7 @@
       <text x="178" y="118">Costela</text>
       <text x="178" y="190">Picanha</text>
       <text x="178" y="260">Maminha</text>
-      <text x="178" y="330">Lagarto</text>
+      <text x="178" y="330">Alcatra</text>
     </svg>
   </div>
 
@@ -568,7 +576,7 @@
   <div class="section-head reveal">
     <p class="eyebrow">O que você encontra aqui</p>
     <h2 class="serif">Nossos cortes</h2>
-    <p>Da picanha ao lagarto, cada categoria selecionada com o mesmo cuidado — qualidade que se vê antes de provar.</p>
+    <p>Da picanha à alcatra, cada categoria selecionada com o mesmo cuidado — qualidade que se vê antes de provar.</p>
   </div>
   <div class="cat-grid reveal">
     <div class="cat-card">
